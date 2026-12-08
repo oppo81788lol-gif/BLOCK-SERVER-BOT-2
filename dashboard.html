@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AFK Bot Status</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; display: flex; justify-content: center; }
+    .container { background: #1e293b; padding: 28px; border-radius: 20px; box-shadow: 0 0 50px rgba(45,212,191,.2); width: 100%; max-width: 460px; border: 1px solid #334155; transition: box-shadow .3s; }
+    h1 { margin: 0 0 20px; font-size: 22px; color: #ccfbf1; display: flex; align-items: center; gap: 10px; justify-content: center; }
+    .dot { height: 12px; width: 12px; border-radius: 50%; display: inline-block; background: currentColor; box-shadow: 0 0 10px currentColor; }
+    .pulse { animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .5; transform: scale(1.1); } }
+    .card { background: #0f172a; padding: 12px 14px; margin: 10px 0; border-radius: 12px; border-left: 5px solid #2dd4bf; }
+    .label { font-size: 11px; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; }
+    .value { font-size: 16px; font-weight: bold; color: #2dd4bf; margin-top: 4px; word-break: break-word; }
+    .log { background: #020617; border-radius: 10px; padding: 10px; font: 11px/1.5 monospace; color: #94a3b8; max-height: 180px; overflow: auto; white-space: pre-wrap; }
+    a.btn { display: inline-block; margin-top: 14px; padding: 10px 20px; background: #2dd4bf; color: #0f172a; text-decoration: none; border-radius: 8px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="container" id="box">
+    <h1><span id="dot" class="dot pulse" style="color:#ef4444"></span><span id="name">AFK Bot</span></h1>
+    <div class="card"><div class="label">Status</div><div class="value" id="status">Connecting...</div></div>
+    <div class="card"><div class="label">Abhi kya kar raha hai</div><div class="value" id="task">-</div></div>
+    <div class="card"><div class="label">Health / Food</div><div class="value" id="hp">-</div></div>
+    <div class="card"><div class="label">Uptime / Reconnects</div><div class="value" id="uptime">-</div></div>
+    <div class="card"><div class="label">Coordinates</div><div class="value" id="coords">-</div></div>
+    <div class="card"><div class="label">AI providers</div><div class="value" id="ai">-</div></div>
+    <div class="card"><div class="label">Server</div><div class="value" id="server">-</div></div>
+    <div class="label" style="margin-top:14px">Live log</div>
+    <div class="log" id="log"></div>
+    <div style="text-align:center"><a class="btn" href="/tutorial">Setup Guide</a></div>
+  </div>
+  <script>
+    const fmt = (s) => `${Math.floor(s / 3600)}h ${Math.floor((s % 3600) / 60)}m ${s % 60}s`;
+    const $ = (id) => document.getElementById(id);
+    async function update() {
+      try {
+        const d = await (await fetch('/health')).json();
+        $('name').textContent = d.name;
+        const ok = d.status === 'connected';
+        $('dot').style.color = ok ? '#4ade80' : '#f87171';
+        $('box').style.boxShadow = `0 0 50px ${ok ? 'rgba(45,212,191,.2)' : 'rgba(248,113,113,.2)'}`;
+        $('status').textContent = ok ? 'Online & Running' : 'Reconnecting...' + (d.lastKick ? ' (' + d.lastKick.slice(0, 60) + ')' : '');
+        $('task').textContent = d.brain && d.brain.task ? d.brain.task + (d.brain.fighting ? ' (fight!)' : '') : '-';
+        $('hp').textContent = d.brain && d.brain.health != null ? `${Math.round(d.brain.health)}/20  |  ${d.brain.food}/20` : '-';
+        $('uptime').textContent = `${fmt(d.uptime)}  |  ${d.reconnects} reconnects`;
+        $('coords').textContent = d.coords ? `${Math.floor(d.coords.x)}, ${Math.floor(d.coords.y)}, ${Math.floor(d.coords.z)}` : 'Unknown';
+        $('server').textContent = d.server;
+        $('ai').textContent = (d.ai && d.ai.length) ? d.ai.map(p => p.name + (p.paused ? ' (paused)' : ' ok')).join(', ') : 'off (key nahi hai)';
+        const l = $('log');
+        l.textContent = (d.log || []).join('\n');
+        l.scrollTop = l.scrollHeight;
+      } catch (e) {
+        $('status').textContent = 'Dashboard offline';
+        $('dot').style.color = '#64748b';
+      }
+    }
+    setInterval(update, 2000);
+    update();
+  </script>
+</body>
+</html>

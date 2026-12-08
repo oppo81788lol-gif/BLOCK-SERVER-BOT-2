@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Setup Guide</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #0f172a; color: #cbd5e1; padding: 30px 20px; max-width: 800px; margin: 0 auto; line-height: 1.6; }
+    h1, h2 { color: #2dd4bf; }
+    h1 { border-bottom: 2px solid #334155; padding-bottom: 10px; }
+    .card { background: #1e293b; padding: 20px; border-radius: 12px; margin-bottom: 18px; border: 1px solid #334155; }
+    a { color: #38bdf8; text-decoration: none; }
+    code { background: #334155; padding: 2px 6px; border-radius: 4px; color: #e2e8f0; }
+    .home { display: inline-block; margin-bottom: 18px; padding: 8px 16px; background: #334155; color: #fff; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <a href="/" class="home">Back to Dashboard</a>
+  <h1>Setup Guide</h1>
+
+  <div class="card">
+    <h2>1. Aternos</h2>
+    <ol>
+      <li>Software: <strong>Paper</strong>. Cracked mode ON.</li>
+      <li>Plugins: <code>ViaVersion</code>, <code>ViaBackwards</code>, <code>ViaRewind</code>.</li>
+      <li>Server ko khud Aternos site se start karna padta hai. Bot sirf join karke online rakhta hai.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>2. GitHub + Render</h2>
+    <ol>
+      <li><code>settings.json</code> me server IP/port daalo, phir sab files GitHub repo me upload karo (<code>node_modules</code> aur <code>data</code> nahi).</li>
+      <li><a href="https://render.com" target="_blank">Render.com</a> pe Web Service banao. Build: <code>npm install</code>, Start: <code>npm start</code>. Node version <strong>22 ya upar</strong>.</li>
+      <li>Render &rarr; Environment me secrets daalo: <code>GEMINI_API_KEY</code>, aur (optional) <code>DISCORD_WEBHOOK_URL</code>, <code>OWNERS</code> (Minecraft naam, comma se alag).</li>
+      <li>UptimeRobot se <code>/ping</code> URL ko har 5 min ping karwao (extra safety).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>3. Bot se baat</h2>
+    <p>Minecraft chat me bot ka naam (<code>bot</code>, <code>afk</code>, <code>24h</code>) likh ke ya whisper karke kuch bhi bolo. Owner ho to bina naam ke bhi reply aayega. Example: "mere se pvp kar", "iron la", "base chal", "tere paas kya problem hai?", "stop".</p>
+  </div>
+</body>
+</html>

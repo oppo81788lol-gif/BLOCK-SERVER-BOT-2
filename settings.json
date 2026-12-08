@@ -1,0 +1,46 @@
+{
+  "name": "AFK Bot",
+  "bot-account": {
+    "username": "24H_OnlineServer",
+    "password": "",
+    "type": "offline"
+  },
+  "server": {
+    "ip": "Playfun-BQlm.aternos.me",
+    "port": 46167,
+    "version": "1.21.11"
+  },
+  "owners": [],
+  "auth": {
+    "password": "Perzuu"
+  },
+  "ai": {
+    "enabled": true,
+    "names": ["bot", "afk", "24h"],
+    "respondToOwnersAlways": true,
+    "temperature": 0.9,
+    "autoTalkGapSec": 60,
+    "idleThoughtMinSec": 240,
+    "idleThoughtMaxSec": 480
+  },
+  "reconnect": {
+    "baseDelayMs": 3000,
+    "maxDelayMs": 60000,
+    "offlineDelayMs": 20000,
+    "watchdogMs": 90000
+  },
+  "alerts": {
+    "offlineAfterMin": 3,
+    "repeatMin": 30
+  },
+  "brain": {
+    "survivalGoals": true,
+    "buildBase": true,
+    "pvpMaxSeconds": 120
+  },
+  "discord": {
+    "enabled": false,
+    "webhookUrl": "",
+    "events": { "connect": true, "disconnect": true }
+  }
+}
