@@ -1,7 +1,7 @@
 {
   "name": "AFK Bot",
   "bot-account": {
-    "username": "24H_OnlineServer",
+    "username": "24H_OnlineJatin",
     "password": "",
     "type": "offline"
   },
@@ -10,7 +10,7 @@
     "port": 46167,
     "version": "1.21.11"
   },
-  "owners": [],
+  "owners": ["NARUTO_BOY8757"],
   "auth": {
     "password": "Perzuu"
   },
